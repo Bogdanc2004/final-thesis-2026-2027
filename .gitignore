@@ -12,6 +12,11 @@ __pycache__/
 .venv/
 venv/
 
+#aws Certs
+*.pem
+*.crt
+*.key
+
 # OS
 .DS_Store
 Thumbs.db

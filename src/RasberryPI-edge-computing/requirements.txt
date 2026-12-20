@@ -1,0 +1,17 @@
+# Hardware / Sensors / GPIO (Raspberry Pi)
+adafruit-extended-bus
+adafruit-circuitpython-ads1x15
+gpiozero
+# Note: On Raspberry Pi OS Bookworm, install system GPIO backend if needed:
+# sudo apt install python3-lgpio  (or add rpi-lgpio / lgpio)
+
+# MQTT / Cloud (AWS IoT Core)
+# Pinned to <2.0 because main.py uses the paho-mqtt v1 Client() signature
+paho-mqtt>=1.6.1,<2.0
+
+# ML / Data
+pandas
+scikit-learn
+
+# Configuration
+python-dotenv
