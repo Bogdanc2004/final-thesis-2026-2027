@@ -4,10 +4,8 @@
 > *Politehnica University of Timișoara*  
 > *Faculty of Automation and Computers — Department of Computers and Information Technology*
 
-| | |
-| :--- | :--- |
-| **Author** | Comșa Bogdan-Gabriel |
-| **Thesis Advisor** | Conf. dr. ing. Răzvan Bogdan |
+**Author:** Comșa Bogdan-Gabriel  
+**Thesis Advisor:** Conf. dr. ing. Răzvan Bogdan
 
 ---
 
