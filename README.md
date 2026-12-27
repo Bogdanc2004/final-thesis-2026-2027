@@ -13,15 +13,15 @@
 
 ## Overview
 
-The goal of this thesis is to build a smart IoT system that reduces water consumption and automates liquid fertilizer dosing for plants. Most standard irrigation systems only use fixed timers or basic soil moisture thresholds, without taking into account what kind of plant they are watering or if the plant is actually healthy.
+The goal of this thesis (**Planterra**) is to build an autonomous Edge IoT system that reduces water consumption and automates liquid nutrient dosing for indoor potted plants. Apartment residents often lack space for greenhouses, forget to water regularly, or need reliable plant care while away from home without relying on someone else. Most standard irrigation systems only use fixed timers or basic soil moisture thresholds, ignoring the plant's species, microclimate, and visual health.
 
-This project improves on a basic sensor prototype by combining soil and environment readings with Computer Vision. Instead of manually setting moisture limits for each pot, the system uses a camera/uploaded photos to automatically identify the plant species and check its leaves for signs of dehydration or nutrient deficiency.
+This project combines real-time indoor sensing (capacitive soil moisture and photoresistor via **ADS1115**, plus **DHT11/DHT22** temperature and humidity) with **Computer Vision** on a **Raspberry Pi 5 (8 GB)**. By analyzing leaf images alongside sensor telemetry, the system detects signs of dehydration, possible leaf diseases, nutrient deficiency, or excess nutrients (over-fertilization), and independently controls two separate 6V relay pump circuits (clean water vs. liquid nutrients).
 
 ## Main Objectives
 
-1. **Automated Plant & Health Detection:** Use a pre-trained Convolutional Neural Network (CNN) to recognize the plant species and detect leaf health issues (such as yellowing leaves that require fertilizer).
-2. **Smart Water and Fertilizer Control:** Combine the visual data with real-time sensor readings using a Random Forest model to decide exactly when to turn on the water pump or the nutrient dosing pump.
-3. **Edge Autonomy & Cloud Telemetry:** Run the entire decision logic locally on a Raspberry Pi so the system operates autonomously even if the internet drops, while pushing telemetry data to a read-only AWS Cloud dashboard for real-time monitoring.
+1. **Automated Plant Health & Nutrient Diagnostics:** Deploy a lightweight **MobileNetV2** CNN (with FP32/INT8 edge profiling) on Raspberry Pi 5 to recognize plant condition, possible leaf diseases, nutrient deficiencies, and over-fertilization symptoms.
+2. **Multimodal Water & Nutrient Control:** Fuse visual CV predictions with calibrated soil moisture, ambient light, temperature, and humidity readings using a **Random Forest** classifier and safety lockouts to independently actuate the **6V water pump** and **6V nutrient dosing pump** circuits.
+3. **Edge Autonomy & AWS Cloud Dashboard:** Run sensing, inference, and fail-safe actuation locally on Raspberry Pi 5 for full offline autonomy during Wi-Fi outages, while publishing MQTT/TLS telemetry to **AWS Cloud** (IoT Core, DynamoDB, Lambda, API Gateway, S3, CloudFront) visualized in a read-only responsive **React + Vite** dashboard (**Radix UI**, **Tailwind CSS**, **i18next**).
 
 ## Project Structure
 
@@ -62,10 +62,11 @@ final-thesis-2026-2027/
 | Area | Status | Notes |
 | :--- | :--- | :--- |
 | **Project Setup & Structure** | Completed | Repository layout (`docs/`, `devops/`, `src/`, `tests/`, `results/`) and `.gitignore` configured. |
-| **Literature Review** | In Progress (8/10) | 8 peer-reviewed studies analyzed in [docs/literature.md](docs/literature.md) covering CV irrigation, Edge vs. Cloud IoT, AWS vs. Azure/GCP, capacitive sensor calibration, MobileNetV2/CNN disease & nutrient detection, and smart greenhouse multimodal fusion. |
+| **Literature Review** | Completed (10/10) | 10 peer-reviewed studies analyzed in [docs/literature.md](docs/literature.md) covering CV irrigation, Edge vs. Cloud IoT, AWS vs. Azure/GCP, capacitive sensor calibration, MobileNetV2/CNN disease & nutrient detection, smart greenhouse multimodal fusion, MobileNetV2 PTQ, and INT8 embedded inference profiling. |
+| **Project Specification & Evaluation Plan** | Completed | Scope, objectives, hardware/software stack, risks, and evaluation methodology (Latency, Confusion Matrix, Precision, Recall, F1-Score, MCC, Raspberry Pi 5 consumption, White-Box & Black-Box test plan) documented in [docs/project.md](docs/project.md), [docs/evaluation.md](docs/evaluation.md), and [docs/biweekly-plan.md](docs/biweekly-plan.md). |
 | **Raspberry Pi Edge Software (Phase 1)** | Completed (`Implementation` branch) | Core edge service refactored into modular components (`config.py`, `sensors.py`, `actuator.py`, `decision.py`, `telemetry.py`, `main.py`) with DHT11 IIO retries, ADS1115 soil moisture reading, fail-safe pump control (`SIGINT`/`SIGTERM`), offline-resilient AWS IoT MQTT telemetry, `requirements.txt`, `.env.example`, and `Makefile`. |
-| **Architecture & DevOps Docs** | Planned | System architecture, ADRs, technical requirements, AWS setup, and evaluation plan to be filled in under `docs/` and `devops/`. |
-| **ML & Computer Vision Integration** | Planned | Updated Random Forest and CNN (MobileNetV2) models to replace the temporary threshold rule in `decision.py`, plus nutrient dosing pump integration. |
-| **Cloud Dashboard & Testing** | Planned | Read-only AWS telemetry dashboard, automated unit/integration tests (`tests/`), and experimental benchmarks (`results/`). |
+| **Architecture & DevOps Docs** | Planned | Technical requirements ([docs/technical-requirements.md](docs/technical-requirements.md)), system architecture ([docs/arhitecture.md](docs/arhitecture.md)), ADRs ([docs/arhitecture-decision.md](docs/arhitecture-decision.md)), and `devops/` guides (`aws-config.md`, `infrastructure.md`, `quick-setup.md`) to be completed. |
+| **ML & Computer Vision Integration** | Planned | Random Forest multimodal fusion, MobileNetV2 (FP32/INT8) disease/deficiency/over-fertilization detection, photoresistor (LDR) integration on ADS1115, and second separate 6V relay circuit for nutrient dosing. |
+| **Cloud Dashboard & Testing** | Planned | AWS pipeline (IoT Core, DynamoDB, Lambda, API Gateway, S3, CloudFront), responsive React + Vite dashboard (Radix UI, Tailwind CSS, i18next), automated tests (`tests/`), and experimental benchmarks (`results/`). |
 
 
